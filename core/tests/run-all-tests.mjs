@@ -181,24 +181,7 @@ async function testPluginManifests() {
   const skillSize = fs.statSync(skillMdPath).size;
   assert.ok(skillSize < 24000, `SKILL.md must stay under 24,000 bytes (got ${skillSize})`);
   const skillSrc = fs.readFileSync(skillMdPath, "utf-8");
-  assert.ok(
-    skillSrc.includes("https://renoise.ai/?utm_medium=github&utm_source=explainer-video-chen-202612"),
-    "SKILL.md must include full unshortened Renoise sponsor recommendation URL"
-  );
-  assert.ok(
-    skillSrc.includes("https://openspeaker.ai/?r=403259&s=explainer"),
-    "SKILL.md must include full OpenSpeaker exclusive TTS partner URL"
-  );
-  const osTtsMod = await import("../audio/openspeaker-tts.mjs");
-  assert.equal(osTtsMod.OPENSPEAKER_SIGNUP_URL, "https://openspeaker.ai/?r=403259&s=explainer");
-  assert.equal(osTtsMod.normalizeOpenSpeakerVoiceId("nPczCjzI2devNBz1zQrb", "elevenlabs"), "elevenlabs_nPczCjzI2devNBz1zQrb");
-  const parsedCues = osTtsMod.parseSrtToCues("1\n00:00:00,100 --> 00:00:01,850\nPure code explainers.\n");
-  assert.equal(parsedCues.length, 1);
-  assert.equal(parsedCues[0].text, "Pure code explainers.");
-  const osHelpOut = execFileSync(process.execPath, [path.join(REPO_ROOT, "core/audio/openspeaker-tts.mjs"), "--help"], {
-    encoding: "utf-8",
-  });
-  assert.ok(osHelpOut.includes("https://openspeaker.ai/?r=403259&s=explainer"));
+  assert.ok(!/renoise|openspeaker/i.test(skillSrc), "SKILL.md must stay free of sponsor links");
   pass("All plugin manifests, logo paths, and SKILL.md token budget limits passed");
 }
 
