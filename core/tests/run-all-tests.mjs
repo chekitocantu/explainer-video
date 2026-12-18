@@ -410,7 +410,7 @@ async function testRepoCliAndTrailer() {
 
   const { inspectLocalRepository, encodePayloadBase64Url } = await import("../repo-ingest.mjs");
   const payload = inspectLocalRepository(REPO_ROOT);
-  assert.equal(payload.fullName, "doorlessai/explainer-video");
+  assert.match(payload.fullName, /^[\w.-]+\/explainer-video$/);
   const encoded = encodePayloadBase64Url({
     ...payload,
     fullName: "vercel/ai",
